@@ -8,16 +8,20 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
+import static org.openqa.selenium.support.locators.RelativeLocator.with;
+
 public class RegisterForm {
+
+    private static final String REGISTER_PAGE_URL = "https://stellarburgers.nomoreparties.site/register";
 
     // Заголовок формы Регистрации
     private By registerFormHeader = By.xpath(".//h2[text()='Регистрация']");
     // Поле ввода Имя
-    private By nameField = By.xpath(".//label[text()='Имя']");
+    private By nameField = with(By.xpath(".//input[@class='text input__textfield text_type_main-default']")).near(By.xpath(".//label[text()='Имя']"));
     // Поле ввода Email
-    private By emailField = By.xpath(".//label[text()='Email']");
+    private By emailField = with(By.xpath(".//input[@class='text input__textfield text_type_main-default']")).near(By.xpath(".//label[text()='Email']"));
     // Поле ввода Пароль
-    private By passwordField = By.xpath(".//label[text()='Пароль']");
+    private By passwordField = with(By.xpath(".//input[@class='text input__textfield text_type_main-default']")).near(By.xpath(".//label[text()='Пароль']"));
     // Кнопка Зарегистрироваться
     private By registerButton = By.xpath(".//button[text()='Зарегистрироваться']");
     // Ссылка Войти
@@ -31,40 +35,44 @@ public class RegisterForm {
         this.driver = driver;
     }
 
-    @Step("Шаг - ожидание загрузки формы Регистрации")
+    @Step("Открыть страницу регистрации")
+    public void openRegisterPage() {
+        driver.get(REGISTER_PAGE_URL);
+    }
+
+    @Step("Ожидание загрузки формы Регистрации")
     public void waitForRegisterFormHeader() {
         new WebDriverWait(driver, Duration.ofSeconds(3))
                 .until(ExpectedConditions.visibilityOfElementLocated(registerFormHeader));
     }
 
-    @Step("Шаг - ввод имени в форме Регистрации")
+    @Step("Ввести имя в форме Регистрации")
     public void setName(String name) {
         driver.findElement(nameField).sendKeys(name);
     }
 
-    @Step("Шаг - ввод email в форме Регистрации")
+    @Step("Ввести email в форме Регистрации")
     public void setEmail(String email) {
         driver.findElement(emailField).sendKeys(email);
     }
 
-    @Step("Шаг - ввод пароля в форме Регистрации")
+    @Step("Ввести пароль в форме Регистрации")
     public void setPassword(String password) {
         driver.findElement(passwordField).sendKeys(password);
     }
 
-    @Step("Шаг - нажать на кнопку Зарегистрироваться")
+    @Step("Нажать на кнопку Зарегистрироваться")
     public void clickRegisterButton() {
         driver.findElement(registerButton).click();
     }
 
-    @Step("Шаг - нажать на ссылку Войти")
+    @Step("Нажать на ссылку Войти")
     public void clickLoginLink() {
         driver.findElement(loginLink).click();
     }
 
-    @Step("Шаг - получить текст ошибки")
+    @Step("Получить текст ошибки")
     public String getErrorTextPasswordField() {
         return driver.findElement(errorTextPasswordField).getText();
     }
-
 }
